@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "LCA Bridge — Lunar Chess Assist",
+  "version": "1.1.0",
+  "description": "Streams live board FEN, orientation, and screen coordinates from chess.com and lichess.org to Lunar Chess Assist.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.chess.com/*",
+    "https://*.lichess.org/*",
+    "http://127.0.0.1:27182/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.chess.com/*",
+        "https://*.lichess.org/*"
+      ],
+      "js": ["page_bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.chess.com/*",
+        "https://*.lichess.org/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LCA Bridge"
+  }
+}
